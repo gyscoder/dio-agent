@@ -1,4 +1,4 @@
-# 🤖 DIO Agent
+﻿# 🤖 DIO Agent
 
 > Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
 
@@ -57,8 +57,33 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Identifica, avalia e orienta a correção de falhas de segurança | "Analise este código e me ajude a corrigir as vulnerabilidades." |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
+
+## 🔐 Especialização em cibersegurança e AppSec
+
+O DIO Agent também foi especializado como mentor educacional de cibersegurança e AppSec (segurança de aplicações). A atuação prioriza análise defensiva em código e ambientes autorizados, evidências verificáveis, avaliação de impacto e probabilidade, recomendações de correção e validação dos resultados.
+
+- **Skill de análise:** [`skills/vulnerability-analysis/SKILL.md`](skills/vulnerability-analysis/SKILL.md) orienta a entender o escopo e a autorização, investigar vulnerabilidades, classificar riscos, recomendar correções, validá-las e registrar limitações e riscos residuais.
+- **Base de conhecimento:** [`agent/knowledge/security-basics.md`](agent/knowledge/security-basics.md) reúne conceitos de confidencialidade, integridade e disponibilidade, referências CWE/OWASP/MITRE ATT&CK e boas práticas de desenvolvimento seguro.
+- **Persona e instruções:** [`agent/persona.md`](agent/persona.md) personaliza o tom e a postura do mentor em segurança, incluindo foco em evidências, explicação didática e distinção entre fatos e hipóteses. [`AGENTS.md`](AGENTS.md) registra a base de segurança e a skill nas instruções do agente.
+
+### Laboratório educacional de SQL Injection
+
+O repositório inclui um exemplo local para estudar SQL Injection e validar uma correção:
+
+- [`vuln.py`](vuln.py): exemplo intencionalmente vulnerável, executado com SQLite em memória e sem iniciar serviço de rede. Preserve-o como artefato educacional; não o use como autenticação de produção.
+- [`vuln_fixed.py`](vuln_fixed.py): versão corrigida separada, com consultas parametrizadas e armazenamento de senha por hash com salt. O cadastro é temporário e feito para a demonstração local.
+- [`test_vuln_fixed.py`](test_vuln_fixed.py): suíte com 12 testes automatizados para autenticação, entradas maliciosas, armazenamento de credenciais e fluxos interativos.
+- [`docs/security-audit.md`](docs/security-audit.md): relatório técnico com achados, evidências, severidade, correções, validações e riscos residuais.
+
+Para executar os testes no PowerShell, abra o terminal na pasta raiz do repositório e rode:
+
+```powershell
+python -m unittest -v test_vuln_fixed
+python -m py_compile vuln_fixed.py test_vuln_fixed.py
+```
 
 ---
 
@@ -116,15 +141,26 @@ O DIO Agent evolui com o tempo. Se você usou Git, rode `git pull` no terminal, 
 ```
 dio-agent/
 ├── README.md                Este guia
-├── AGENTS.md                Definição do agente (lida pelo harness)
+├── AGENTS.md                Definição e instruções do agente
 ├── CLAUDE.md                Atalho para o Claude Code
 ├── agent/
-│   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
-├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
-└── docs/
-    ├── glossary.md          Glossário de termos
-    └── youcom-mcp.md        Como conectar a busca do You.com
+│   ├── persona.md           Personalidade e postura do agente
+│   └── knowledge/
+│       ├── dio-platform.md
+│       ├── learning-experiences.md
+│       └── security-basics.md  Fundamentos de segurança
+├── skills/
+│   ├── README.md            Como criar skills
+│   ├── vulnerability-analysis/
+│   │   └── SKILL.md         Processo de análise de vulnerabilidades
+│   └── ...                  Demais skills do agente
+├── docs/
+│   ├── glossary.md          Glossário de termos
+│   ├── youcom-mcp.md        Como conectar a busca do You.com
+│   └── security-audit.md    Relatório técnico do laboratório
+├── vuln.py                  Exemplo intencionalmente vulnerável
+├── vuln_fixed.py            Exemplo corrigido
+└── test_vuln_fixed.py       Testes automatizados do exemplo corrigido
 ```
 
 ---
